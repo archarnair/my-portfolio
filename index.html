@@ -51,7 +51,7 @@
             filter: blur(90px);
             opacity: 0.35;
             z-index: -1;
-            animation: float 18s ease-in-out infinite alternate;
+            /* Static background decoration */
         }
 
         .blob.one {
@@ -68,13 +68,7 @@
             background: #b8437f;
             bottom: -120px;
             right: -80px;
-            animation-delay: -9s;
-        }
-
-        @keyframes float {
-            to {
-                transform: translate(80px, 60px) scale(1.15);
-            }
+            
         }
 
         /* ========== NAVIGATION BAR ========== */
@@ -108,7 +102,6 @@
             text-decoration: none;
             margin-left: 22px;
             font-size: 14px;
-            transition: color 0.2s;
         }
 
         .nav-links a:hover {
@@ -140,23 +133,6 @@
             border: 1px solid var(--border);
             overflow: hidden;
             scroll-margin-top: 90px;
-            transition: border-color 0.3s, transform 0.3s;
-        }
-
-        /* Soft light that follows the mouse inside each card */
-        .card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%),
-                    rgba(166, 120, 227, 0.12), transparent 60%);
-            opacity: 0;
-            transition: opacity 0.3s;
-            pointer-events: none;
-        }
-
-        .card:hover::before {
-            opacity: 1;
         }
 
         .card:hover {
@@ -204,7 +180,6 @@
             border-radius: 50%;
             padding: 5px;
             background: conic-gradient(from 0deg, #a678e3, #e879b9, #6d3fb0, #a678e3);
-            animation: spin 8s linear infinite;
         }
 
         .photo-ring img {
@@ -213,14 +188,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 5px solid var(--card);
-            animation: spin 8s linear infinite reverse;
             background: var(--card-2);
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
         }
 
         .hello {
@@ -276,8 +244,7 @@
         }
 
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(232, 121, 185, 0.35);
+            opacity: 0.9;
         }
 
         .btn.outline {
@@ -322,21 +289,10 @@
             transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
 
-        .skill:hover {
-            transform: translateY(-6px);
-            border-color: var(--purple);
-            box-shadow: 0 10px 24px rgba(166, 120, 227, 0.2);
-        }
-
         .skill i {
             font-size: 36px;
             display: inline-block;
             margin: 4px 0 8px;
-            transition: transform 0.25s;
-        }
-
-        .skill:hover i {
-            transform: scale(1.15);
         }
 
         /* GitHub icon is black by default, make it white on dark */
@@ -397,12 +353,6 @@
             color: var(--purple);
             background: rgba(166, 120, 227, 0.12);
             border: 1px solid rgba(166, 120, 227, 0.3);
-            transition: background 0.25s, color 0.25s;
-        }
-
-        .cert:hover .cert-badge {
-            background: var(--gradient);
-            color: white;
         }
 
         .cert-title {
@@ -469,12 +419,6 @@
             padding: 16px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            transition: border-color 0.25s, transform 0.25s;
-        }
-
-        .project:hover {
-            border-color: var(--pink);
-            transform: translateY(-3px);
         }
 
         .project h4 {
@@ -504,12 +448,6 @@
             padding: 16px;
             border-radius: 14px;
             border: 1px solid var(--border);
-            transition: transform 0.25s, border-color 0.25s;
-        }
-
-        .club:hover {
-            transform: translateX(5px);
-            border-color: var(--purple);
         }
 
         /* Logo box: shows initials if the logo image is missing */
@@ -594,12 +532,6 @@
             color: var(--text);
             text-decoration: none;
             font-size: 14px;
-            transition: border-color 0.2s, color 0.2s;
-        }
-
-        .socials a:hover {
-            border-color: var(--pink);
-            color: var(--pink);
         }
 
         .contact-form input,
@@ -636,11 +568,6 @@
             font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            transition: box-shadow 0.2s;
-        }
-
-        .contact-form button:hover {
-            box-shadow: 0 8px 22px rgba(232, 121, 185, 0.35);
         }
 
         /* ========== FOOTER ========== */
@@ -650,34 +577,6 @@
             padding: 26px;
             color: var(--muted);
             font-size: 14px;
-        }
-
-        /* ========== FADE-IN ON SCROLL ========== */
-
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .js .reveal.show {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* Turn off animations for people who prefer less motion */
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before {
-                animation: none !important;
-                transition: none !important;
-            }
-
-            .js .reveal {
-                opacity: 1;
-                transform: none;
-            }
         }
 
         /* ========== MOBILE VIEW ========== */
@@ -738,11 +637,6 @@
 
 <body>
 
-    <!-- Background glow -->
-    <div class="blob one"></div>
-    <div class="blob two"></div>
-
-
     <!-- NAVIGATION BAR -->
 
     <nav>
@@ -762,7 +656,7 @@
 
         <!-- ABOUT ME SECTION -->
 
-        <div class="card full reveal" id="about">
+        <div class="card full" id="about">
 
             <div class="about">
 
@@ -810,7 +704,7 @@
 
         <!-- SKILLS SECTION -->
 
-        <div class="card reveal" id="skills">
+        <div class="card" id="skills">
 
             <h2>⚙ Skills</h2>
 
@@ -865,7 +759,7 @@
 
         <!-- CERTIFICATIONS SECTION -->
 
-        <div class="card reveal" id="certifications">
+        <div class="card" id="certifications">
 
             <h2>🏅 Certifications</h2>
 
@@ -894,7 +788,7 @@
 
         <!-- EDUCATION AND PROJECTS SECTION -->
 
-        <div class="card full reveal" id="projects">
+        <div class="card full" id="projects">
 
             <h2>🎓 Education & Projects</h2>
 
@@ -966,7 +860,7 @@
 
         <!-- CLUBS & ACTIVITIES SECTION -->
 
-        <div class="card full reveal" id="clubs">
+        <div class="card full" id="clubs">
 
             <h2>🤝 Clubs & Activities</h2>
 
@@ -1006,7 +900,7 @@
 
         <!-- CONTACT SECTION -->
 
-        <div class="card full reveal" id="contact">
+        <div class="card full" id="contact">
 
             <h2>✉ Contact Me</h2>
 
@@ -1055,35 +949,10 @@
     <!-- FOOTER -->
 
     <footer>
-        © 2026 Archa Rajeev Nair · Made with 💜
+        © 2026 Archa Rajeev Nair 
     </footer>
 
 
-    <script>
-        // Tell the CSS that JavaScript is on (so the fade-in only happens when it works)
-        document.body.classList.add("js");
-
-        // 1. Fade cards in as you scroll to them
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-        // 2. Glow that follows the mouse inside each card
-        document.querySelectorAll(".card").forEach(card => {
-            card.addEventListener("mousemove", e => {
-                const r = card.getBoundingClientRect();
-                card.style.setProperty("--x", (e.clientX - r.left) + "px");
-                card.style.setProperty("--y", (e.clientY - r.top) + "px");
-            });
-        });
-    </script>
 
 </body>
 
