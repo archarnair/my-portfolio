@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archa Rajeev Nair | Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <style>
+        /* ========== COLOURS (change these to re-theme the whole page) ========== */
+
+        :root {
+            --bg: #0e0a16;
+            --card: #18121f;
+            --card-2: #211a2c;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #ece6f5;
+            --muted: #a99cbc;
+            --purple: #a678e3;
+            --pink: #e879b9;
+            --gradient: linear-gradient(135deg, #a678e3, #e879b9);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ========== BASIC PAGE STYLING ========== */
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--purple);
+        }
+
+        /* Floating glowing blobs in the background */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: float 18s ease-in-out infinite alternate;
+        }
+
+        .blob.one {
+            width: 420px;
+            height: 420px;
+            background: #6d3fb0;
+            top: -120px;
+            left: -100px;
+        }
+
+        .blob.two {
+            width: 360px;
+            height: 360px;
+            background: #b8437f;
+            bottom: -120px;
+            right: -80px;
+            animation-delay: -9s;
+        }
+
+        @keyframes float {
+            to {
+                transform: translate(80px, 60px) scale(1.15);
+            }
+        }
+
+        /* ========== NAVIGATION BAR ========== */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 5%;
+            background: rgba(14, 10, 22, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--pink);
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /* ========== COMMON CARD DESIGN ========== */
+
+        .card {
+            position: relative;
+            background-color: var(--card);
+            padding: 26px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            scroll-margin-top: 90px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        /* Soft light that follows the mouse inside each card */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%),
+                    rgba(166, 120, 227, 0.12), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            border-color: rgba(166, 120, 227, 0.35);
+        }
+
+        /* ========== SECTION HEADINGS ========== */
+
+        h2 {
+            display: inline-block;
+            margin: 0 0 22px;
+            padding: 9px 20px;
+            font-size: 20px;
+            border-radius: 25px;
+            background: rgba(166, 120, 227, 0.12);
+            border: 1px solid rgba(166, 120, 227, 0.3);
+        }
+
+        h3 {
+            color: var(--purple);
+            margin-top: 0;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ========== ABOUT ME (HERO) ========== */
+
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Photo with a rotating gradient ring */
+        .photo-ring {
+            position: relative;
+            flex-shrink: 0;
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #a678e3, #e879b9, #6d3fb0, #a678e3);
+            animation: spin 8s linear infinite;
+        }
+
+        .photo-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--card);
+            animation: spin 8s linear infinite reverse;
+            background: var(--card-2);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hello {
+            color: var(--muted);
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .about-text h1 {
+            font-size: 40px;
+            margin: 6px 0 10px;
+        }
+
+        .roles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 4px 0 16px;
+        }
+
+        .roles span {
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(166, 120, 227, 0.12);
+            border: 1px solid rgba(166, 120, 227, 0.3);
+            color: var(--text);
+        }
+
+        .about-text p.bio {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 620px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: white;
+            padding: 11px 22px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(232, 121, 185, 0.35);
+        }
+
+        .btn.outline {
+            background: transparent;
+            border: 1px solid var(--purple);
+            color: var(--text);
+        }
+
+        /* Small numbers under the bio */
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 26px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 26px;
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== SKILLS ========== */
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .skill {
+            background: var(--card-2);
+            padding: 18px 5px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .skill:hover {
+            transform: translateY(-6px);
+            border-color: var(--purple);
+            box-shadow: 0 10px 24px rgba(166, 120, 227, 0.2);
+        }
+
+        .skill i {
+            font-size: 36px;
+            display: inline-block;
+            margin: 4px 0 8px;
+            transition: transform 0.25s;
+        }
+
+        .skill:hover i {
+            transform: scale(1.15);
+        }
+
+        /* GitHub icon is black by default, make it white on dark */
+        .skill .devicon-github-original {
+            color: #ffffff;
+        }
+
+        .skill p {
+            font-size: 13px;
+            font-weight: bold;
+            margin: 6px 0 0;
+        }
+
+        .skill-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin: 4px 0 8px;
+            border-radius: 10px;
+            background: var(--gradient);
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .skills-note {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 16px 0 0;
+            text-align: center;
+        }
+
+        /* ========== CERTIFICATIONS ========== */
+
+        .cert {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cert:last-child {
+            border-bottom: none;
+        }
+
+        .cert-badge {
+            flex-shrink: 0;
+            min-width: 108px;
+            text-align: center;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: var(--purple);
+            background: rgba(166, 120, 227, 0.12);
+            border: 1px solid rgba(166, 120, 227, 0.3);
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .cert:hover .cert-badge {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .cert-title {
+            font-size: 15px;
+        }
+
+        /* ========== EDUCATION AND PROJECTS ========== */
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 22px;
+        }
+
+        .education {
+            border-right: 1px solid var(--border);
+            padding-right: 18px;
+        }
+
+        /* Timeline style */
+        .edu-item {
+            position: relative;
+            border-left: 2px solid rgba(166, 120, 227, 0.4);
+            padding-left: 18px;
+            padding-bottom: 20px;
+        }
+
+        .edu-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gradient);
+            box-shadow: 0 0 12px var(--pink);
+        }
+
+        .edu-item h4 {
+            margin: 0 0 6px;
+        }
+
+        .edu-item p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 3px 0;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .clubs-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .project {
+            background-color: var(--card-2);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .project:hover {
+            border-color: var(--pink);
+            transform: translateY(-3px);
+        }
+
+        .project h4 {
+            margin: 0 0 8px;
+        }
+
+        .project p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .project a {
+            color: var(--pink);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ========== CLUBS & ACTIVITIES ========== */
+
+        .club {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: var(--card-2);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: transform 0.25s, border-color 0.25s;
+        }
+
+        .club:hover {
+            transform: translateX(5px);
+            border-color: var(--purple);
+        }
+
+        /* Logo box: shows initials if the logo image is missing */
+        .club-logo {
+            position: relative;
+            flex-shrink: 0;
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 15px;
+            overflow: hidden;
+        }
+
+        .club-logo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: white;
+        }
+
+        .club-info h4 {
+            margin: 0 0 3px;
+            font-size: 16px;
+        }
+
+        .club-full {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0 0 6px;
+        }
+
+        .club-role {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--pink);
+            margin: 0 0 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid rgba(166, 120, 227, 0.4);
+            color: var(--purple);
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin: 0 6px 4px 0;
+        }
+
+        /* ========== CONTACT ========== */
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+
+        .contact-info {
+            border-right: 1px solid var(--border);
+            padding-right: 18px;
+        }
+
+        .contact-info p {
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .socials a {
+            display: inline-block;
+            margin: 0 8px 8px 0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--card-2);
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .socials a:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            background: var(--card-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--purple);
+        }
+
+        .contact-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .contact-form button:hover {
+            box-shadow: 0 8px 22px rgba(232, 121, 185, 0.35);
+        }
+
+        /* ========== FOOTER ========== */
+
+        footer {
+            text-align: center;
+            padding: 26px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ========== FADE-IN ON SCROLL ========== */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .js .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Turn off animations for people who prefer less motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ========== MOBILE VIEW ========== */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .photo-ring {
+                width: 180px;
+                height: 180px;
+            }
+
+            .about-text h1 {
+                font-size: 30px;
+            }
+
+            .buttons,
+            .stats,
+            .roles {
+                justify-content: center;
+            }
+
+            .skills {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .details,
+            .contact,
+            .project-list,
+            .clubs-list {
+                grid-template-columns: 1fr;
+            }
+
+            .education,
+            .contact-info {
+                border-right: none;
+                padding-right: 0;
+            }
+
+            .cert-badge {
+                min-width: 92px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background glow -->
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+        <a href="#about" class="logo">Archa<span>.</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#clubs">Clubs</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+
+        <!-- ABOUT ME SECTION -->
+
+        <div class="card full reveal" id="about">
+
+            <div class="about">
+
+                <div class="photo-ring">
+                    <img src="profile.jpg" alt="Archa Rajeev Nair">
+                </div>
+
+                <div class="about-text">
+
+                    <p class="hello">👋 Hello! I'm</p>
+
+                    <h1 class="gradient-text">Archa Rajeev Nair</h1>
+
+                    <div class="roles">
+                        <span>Computer Science Student</span>
+                        <span>Problem Solver</span>
+                        <span>Tech Enthusiast</span>
+                        <span>Always Learning</span>
+                    </div>
+
+                    <p class="bio">
+                        I am a Computer Science student interested
+                        in programming, technology and problem solving.
+                        I enjoy learning new skills and creating
+                        useful projects.
+                    </p>
+
+                    <div class="buttons">
+                        <a href="resume.pdf" class="btn">Download Resume</a>
+                        <a href="#contact" class="btn outline">Contact Me</a>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat"><strong class="gradient-text">2</strong><span>Projects</span></div>
+                        <div class="stat"><strong class="gradient-text">4</strong><span>Certifications</span></div>
+                        <div class="stat"><strong class="gradient-text">2</strong><span>Clubs</span></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SKILLS SECTION -->
+
+        <div class="card reveal" id="skills">
+
+            <h2>⚙ Skills</h2>
+
+            <div class="skills">
+
+                <div class="skill">
+                    <i class="devicon-html5-plain colored"></i>
+                    <p>HTML</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-css3-plain colored"></i>
+                    <p>CSS</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-javascript-plain colored"></i>
+                    <p>JavaScript</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-python-plain colored"></i>
+                    <p>Python</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-c-plain colored"></i>
+                    <p>C Programming</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-react-original colored"></i>
+                    <p>React</p>
+                </div>
+
+                <div class="skill">
+                    <span class="skill-letter">V</span>
+                    <p>Verilog</p>
+                </div>
+
+                <div class="skill">
+                    <i class="devicon-github-original"></i>
+                    <p>GitHub</p>
+                </div>
+
+            </div>
+
+            <p class="skills-note">Always learning, always building. 🚀</p>
+
+        </div>
+
+
+        <!-- CERTIFICATIONS SECTION -->
+
+        <div class="card reveal" id="certifications">
+
+            <h2>🏅 Certifications</h2>
+
+            <div class="cert">
+                <span class="cert-badge">NPTEL</span>
+                <span class="cert-title">Discrete Mathematics</span>
+            </div>
+
+            <div class="cert">
+                <span class="cert-badge">NASSCOM</span>
+                <span class="cert-title">Digital Fundamentals</span>
+            </div>
+
+            <div class="cert">
+                <span class="cert-badge">IIC</span>
+                <span class="cert-title">Advanced Level Innovation Ambassador Training</span>
+            </div>
+
+            <div class="cert">
+                <span class="cert-badge">MathWorks</span>
+                <span class="cert-title">Reinforcement Learning Onramp</span>
+            </div>
+
+        </div>
+
+
+        <!-- EDUCATION AND PROJECTS SECTION -->
+
+        <div class="card full reveal" id="projects">
+
+            <h2>🎓 Education & Projects</h2>
+
+            <div class="details">
+
+                <!-- EDUCATION -->
+
+                <div class="education">
+
+                    <h3>Education</h3>
+
+                    <div class="edu-item">
+                        <h4>B.Tech Computer Science</h4>
+                        <p>MITS, Kochi</p>
+                        <p>2025 - Present</p>
+                    </div>
+
+                    <div class="edu-item">
+                        <h4>Higher Secondary</h4>
+                        <p>MES Indian School</p>
+                        <p>2010 - 2024</p>
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECTS -->
+
+                <div class="projects">
+
+                    <h3>Projects</h3>
+
+                    <div class="project-list">
+
+                    <div class="project">
+                        <h4>ClawBio: ROH Analysis Skill</h4>
+                        <p>
+                            A bioinformatics workflow developed as part of the
+                            ClawBio Hackathon. It focuses on analysing Runs of
+                            Homozygosity (ROH) using tools such as PLINK,
+                            BCFtools and R, with the aim of integrating genomic
+                            analysis into an agent-executable workflow.
+                        </p>
+                        <a href="https://docs.google.com/presentation/d/1PwkCV09vkgBSiSc0b7vTEId9KIHSDL7I/edit?usp=sharing&ouid=106527430152388759737&rtpof=true&sd=true"
+                            target="_blank">View Presentation →</a>
+                    </div>
+
+                    <div class="project">
+                        <h4>Head-Tilt Flappy Bird (TinkerHub)</h4>
+                        <p>
+                            A fun twist on the classic Flappy Bird game where
+                            players control the bird using real-time head
+                            movements tracked through their webcam. Built using
+                            JavaScript, MediaPipe Face Mesh and HTML5 Canvas,
+                            featuring head-tracking controls and interactive
+                            gameplay.
+                        </p>
+                        <a href="https://github.com/archarnair/useless_project_temp" target="_blank">View Project →</a>
+                    </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLUBS & ACTIVITIES SECTION -->
+
+        <div class="card full reveal" id="clubs">
+
+            <h2>🤝 Clubs & Activities</h2>
+
+            <div class="clubs-list">
+
+            <div class="club">
+                <div class="club-logo">
+                    IIC
+                    <img src="iic-logo.png" alt="IIC MITS logo" onerror="this.remove()">
+                </div>
+                <div class="club-info">
+                    <h4>IIC MITS</h4>
+                    <p class="club-full">Institution's Innovation Council</p>
+                    <p class="club-role">Subcommittee Member</p>
+                    <span class="tag">Community</span>
+                    <span class="tag">Marketing</span>
+                </div>
+            </div>
+
+            <div class="club">
+                <div class="club-logo">
+                    IEDC
+                    <img src="iedc-logo.png" alt="IEDC MITS logo" onerror="this.remove()">
+                </div>
+                <div class="club-info">
+                    <h4>IEDC MITS</h4>
+                    <p class="club-full">Innovation and Entrepreneurship Development Centre</p>
+                    <p class="club-role">Subcommittee Member</p>
+                    <span class="tag">Community</span>
+                </div>
+            </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT SECTION -->
+
+        <div class="card full reveal" id="contact">
+
+            <h2>✉ Contact Me</h2>
+
+            <div class="contact">
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="contact-info">
+
+                    <p>📧 aachisarcha@gmail.com</p>
+
+                    <p>📞 +91 9074165160</p>
+
+                    <p>📍 Kochi, Kerala</p>
+
+                    <div class="socials">
+                        <a href="https://www.linkedin.com/in/archa-rajeev-nair-476345377/" target="_blank">LinkedIn</a>
+                        <a href="https://github.com/archarnair" target="_blank">GitHub</a>
+                        <a href="https://www.instagram.com/archaaaaaaa_/" target="_blank">Instagram</a>
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+
+                <form class="contact-form" action="mailto:aachisarcha@gmail.com" method="post" enctype="text/plain">
+
+                    <input type="text" name="Name" placeholder="Your Name" required>
+
+                    <input type="email" name="Email" placeholder="Your Email" required>
+
+                    <textarea name="Message" placeholder="Your Message" required></textarea>
+
+                    <button type="submit">Send Message</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Archa Rajeev Nair · Made with 💜
+    </footer>
+
+
+    <script>
+        // Tell the CSS that JavaScript is on (so the fade-in only happens when it works)
+        document.body.classList.add("js");
+
+        // 1. Fade cards in as you scroll to them
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        // 2. Glow that follows the mouse inside each card
+        document.querySelectorAll(".card").forEach(card => {
+            card.addEventListener("mousemove", e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty("--x", (e.clientX - r.left) + "px");
+                card.style.setProperty("--y", (e.clientY - r.top) + "px");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
